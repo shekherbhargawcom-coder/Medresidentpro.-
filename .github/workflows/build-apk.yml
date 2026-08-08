@@ -8,31 +8,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
-        uses: actions/checkout@v5
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Extract project ZIP
-        run: |
-          unzip -o MedResidentPro_CloudBuild.zip -d project
+      - name: Check ZIP
+        run: ls -la
 
-      - name: Set up Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
+      - name: Extract ZIP
+        run: unzip -o MedResidentPro_CloudBuild.zip -d project
 
-      - name: Find Gradle project
-        run: |
-          find project -name gradlew -type f
-
-      - name: Build APK
-        run: |
-          chmod +x $(find project -name gradlew -type f | head -1)
-          cd $(dirname $(find project -name gradlew -type f | head -1))
-          ./gradlew assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v6
-        with:
-          name: Android-APK
-          path: project/**/build/outputs/apk/**/*.apk
+      - name: Show project files
+        run: find project -maxdepth 3 -type f | head -100
